@@ -1,0 +1,21 @@
+/* Estilos para el contenedor de la categoría */
+.shop-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  min-height: calc(100vh - 200px); 
+}
+
+/* Estilos para la cuadrícula de productos */
+.shopcategory-products {
+  margin-top: 50px;
+  display: grid;
+  /* Esto crea una cuadrícula responsiva */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px; /* Espacio entre las tarjetas */
+  justify-items: center; 
+  width: 100%;
+  max-width: 1200px; 
+}
+

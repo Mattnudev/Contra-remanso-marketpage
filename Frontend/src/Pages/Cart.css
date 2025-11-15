@@ -1,0 +1,265 @@
+/* Contenedor General */
+.cart-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa; /* Fondo gris muy suave para toda la página */
+  min-height: 80vh;
+}
+
+.cart-title {
+  font-size: 28px;
+  margin-bottom: 30px;
+  color: #333;
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 15px;
+}
+
+/* Layout Principal: Grid de 2 columnas (Items | Resumen) */
+.cart-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* 2 partes para items, 1 para resumen */
+  gap: 30px;
+}
+
+/* --- ESTILOS DE LOS ITEMS (IZQUIERDA) --- */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-item-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: transform 0.2s;
+}
+
+.cart-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.item-img-wrapper img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 20px;
+  border: 1px solid #eee;
+}
+
+.item-details {
+  flex: 1; /* Ocupa el espacio disponible */
+}
+
+.item-details h3 {
+  margin: 0 0 5px 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.item-category {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+  text-transform: capitalize;
+}
+
+.item-price {
+  font-weight: 600;
+  color: #555;
+  margin-top: 5px;
+}
+
+/* Controles de Cantidad (+ 1 -) */
+.item-quantity {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin: 0 20px;
+}
+
+.item-quantity button {
+  background: #f0f0f0;
+  border: none;
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #333;
+  transition: 0.2s;
+}
+
+.item-quantity button:hover {
+  background: #ddd;
+}
+
+.item-quantity span {
+  padding: 0 15px;
+  font-weight: bold;
+}
+
+/* Precio Total del Item */
+.item-total {
+  font-weight: bold;
+  font-size: 18px;
+  color: #333;
+  margin-right: 20px;
+  min-width: 80px;
+  text-align: right;
+}
+
+.btn-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0.5;
+  transition: 0.3s;
+}
+
+.btn-remove:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* --- ESTILOS DEL RESUMEN (DERECHA) --- */
+.cart-summary {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  height: fit-content; /* Para que no se estire */
+  position: sticky;
+  top: 100px; /* Si haces scroll, se queda fijo */
+}
+
+.cart-summary h2 {
+  margin-top: 0;
+  font-size: 22px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #666;
+  font-size: 16px;
+}
+
+.free-shipping {
+  color: #2ecc71; /* Verde */
+  font-weight: bold;
+}
+
+.summary-row.total {
+  margin-top: 20px;
+  font-size: 24px;
+  color: #333;
+  font-weight: 800;
+}
+
+.btn-checkout {
+  width: 100%;
+  background-color: #ff4141;
+  color: white;
+  border: none;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background 0.3s;
+  letter-spacing: 1px;
+}
+
+.btn-checkout:hover {
+  background-color: #e63b3b;
+}
+
+.secure-checkout {
+  text-align: center;
+  margin-top: 15px;
+  color: #888;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* --- ESTILOS CARRITO VACÍO --- */
+.cart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.cart-empty h2 {
+  margin: 10px 0;
+  color: #333;
+}
+
+.btn-continue {
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: #333;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-continue:hover {
+  background-color: #555;
+}
+
+/* --- RESPONSIVE (Móvil) --- */
+@media (max-width: 900px) {
+  .cart-content {
+    grid-template-columns: 1fr; /* Una sola columna */
+  }
+  
+  .cart-item-card {
+    flex-wrap: wrap; /* Permite que los elementos bajen si no caben */
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .item-img-wrapper {
+    margin-bottom: 15px;
+    margin-right: 0;
+  }
+  
+  .item-details {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  
+  .item-total {
+    margin: 15px 0;
+    text-align: center;
+    width: 100%;
+  }
+}

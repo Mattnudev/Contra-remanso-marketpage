@@ -1,0 +1,153 @@
+.navbar{
+  display: flex;
+  justify-content: space-around;
+  padding: 16px;
+  box-shadow: 0 1px 3px -2px #7c5e3c;
+  width: 100%;
+}
+
+/* Fijar la navbar en la parte superior durante el scroll */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: white; /* asegúrate que no sea transparente */
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+}
+
+
+.nav-logo img{
+  height: 60px; /* <-- Esta es la línea clave */
+  width: auto;  /* <-- Esto mantiene la proporción */
+}
+
+
+
+
+.nav-logo p{
+  color: #7c5e3c;
+  font-size: 38px;
+  font-weight: 600px; ;
+}
+
+.nav-menu{
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+  color: #a98467;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.nav-menu li{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  
+}
+
+.nav-menu hr{
+  border: none;
+  width: 80%;
+  height: 3px;
+  border-radius: 10px;
+  background: #ff4141;
+}
+
+.nav-login-cart{
+  display: flex;
+  align-items: center;
+  gap: 45px;
+}
+
+.nav-login-cart button{
+  width: 157px;
+  height: 58px;
+  outline: none;
+  border: 1px solid #7a7a7a;
+  border-radius: 75px;
+  color: #515151;
+  font-size: 20px;
+  font-weight: 500;
+  background: white;
+  cursor: pointer;
+}
+
+.nav-login-cart button:active{
+  background: #f3f3f3;
+}
+
+.nav-cart-count{
+  width: 22px;
+  height: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -35px;
+  margin-left: -55px;
+  border-radius: 11px;
+  font-size: 14px;
+  background: red;
+  color: white;
+}
+
+.nav-toggle {
+  display: none; /* Oculto en PC */
+}
+
+
+/* --- RESPONSIVE PARA MÓVIL --- */
+@media (max-width: 800px) {
+
+  /* 1. Ocultamos el botón de login (opcional) */
+  .nav-login-cart button {
+    display: none;
+  }
+
+  /* 2. Mostramos el ícono de hamburguesa */
+  .nav-toggle {
+    display: block; 
+    font-size: 30px;
+    cursor: pointer;
+    margin-left: 15px; /* Un poco de aire */
+  }
+
+
+  .nav-menu {
+   
+    display: none; 
+    
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: auto;
+    background-color: white;
+    flex-direction: column; 
+    align-items: center;
+    gap: 25px;
+    padding: 20px 0;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+
+  .nav-menu.open {
+
+    display: flex; 
+  }
+  
+  .nav-menu hr {
+    display: none; 
+  }
+}

@@ -1,0 +1,100 @@
+/* --- SECCIÓN DE OFERTAS --- */
+
+/* 1. El Contenedor Principal */
+.offers {
+  width: 65%;
+  height: 60vh;
+  display: flex;
+  margin: auto;
+  padding: 0px 40px; /* Espacio en los bordes */
+  margin-bottom: 150px;
+  background: linear-gradient(180deg, #b08968 0%, #ede0d4 60%);
+  align-items: center; /* Centra el texto y la foto verticalmente */
+}
+
+/* 2. El Lado Izquierdo (Texto) */
+.offers-left {
+  flex: 1; /* <-- La clave: le dice que "crezca" y ocupe todo el espacio */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Estilos para el TEXTO dentro de la izquierda */
+.offers-left h1 {
+  color: #333; /* Ajusta el color del título */
+  font-size: 50px; /* Ajusta el tamaño */
+  font-weight: 600;
+}
+.offers-left h2 {
+  color: #333;
+  font-size: 40px;
+  font-weight: 600;
+}
+.offers-left p {
+  color: #444; 
+  font-size: 18px;
+  font-weight: 500;
+}
+.offers-left button {
+  width: 250px;
+  height: 60px;
+  border-radius: 30px;
+  margin-top: 30px;
+  background: #ff4141;
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+/* 3. El Lado Derecho (Imagen) */
+.offers-right {
+  /* Ya NO tiene 'flex: 1'. */
+  /* Deja que 'offers-left' haga todo el trabajo de empujar. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 4. La Imagen en sí */
+.offers-right img {
+  height: 100%; /* La imagen se ajusta a la altura del contenedor (.offers) */
+  width: auto;   
+  object-fit: contain; /* Se asegura de que se vea completa */
+}
+
+.offers-left p{
+  color:#b08968;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.offers-left button{
+  width: 282px;
+  height: 70px;
+  border-radius: 35px;
+  margin-top: 30px;
+  background: #ff4141;
+  color: white;
+  font-size: 22px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+.offers-right{
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 50px;
+}
+
+.offers-right img {
+  height: 600px; /* <--- REDUCE ESTE VALOR (ej: 300px, 250px, 200px) */
+  width: auto;   /* Esto es crucial para que la imagen no se deforme */
+  /* object-fit: contain; /* Esto puede ayudar a que la imagen se vea completa dentro de su espacio */
+  /* object-fit: cover;   /* O esto, si quieres que cubra el espacio y se recorte si es necesario */
+}
